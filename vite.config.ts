@@ -12,7 +12,10 @@ export default defineConfig({
 				runes: ({ filename }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
-			prerender: { entries: ['*'] }
+			prerender: { entries: ['*'] },
+			paths: {
+				base: process.env.NODE_ENV === 'production' ? '/personality-app' : ''
+			}
 		})
 	]
 });
